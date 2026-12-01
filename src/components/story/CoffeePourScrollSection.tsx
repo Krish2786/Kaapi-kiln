@@ -35,16 +35,16 @@ export default function CoffeePourScrollSection() {
           trigger: sectionRef.current,
           start: 'top 78%',
           end: 'bottom 45%',
-          scrub: 0.7,
+          scrub: true,
         },
       });
 
-      // 1. Tilt the brass pouring kettle from the side
+      // 1. Tilt the brass pouring kettle around the spout pivot so the tip stays aligned
       if (kettleRef.current) {
         tl.fromTo(
           kettleRef.current,
-          { rotation: -6, transformOrigin: '96px 76px' },
-          { rotation: 24, duration: 0.35, ease: 'power2.inOut' },
+          { rotation: -6, transformOrigin: '136px 66px' },
+          { rotation: 22, duration: 0.35, ease: 'power2.inOut' },
           0
         ).to(
           kettleRef.current,
@@ -83,33 +83,33 @@ export default function CoffeePourScrollSection() {
         );
       }
 
-      // 3. Coffee liquid rises smoothly inside the cup
+      // 3. Coffee liquid rises smoothly inside the cup (GPU scaleY)
       if (liquidRef.current) {
         tl.fromTo(
           liquidRef.current,
-          { attr: { y: 222, height: 0 } },
-          { attr: { y: 154, height: 68 }, duration: 0.65, ease: 'none' },
+          { scaleY: 0, transformOrigin: '50% 100%' },
+          { scaleY: 1, duration: 0.65, ease: 'none' },
           0.22
         );
       }
 
-      // 4. Golden crema surface rises with the liquid
+      // 4. Golden crema surface rises with the liquid (GPU y + scaleX)
       if (cremaRef.current) {
         tl.fromTo(
           cremaRef.current,
-          { attr: { cy: 222, rx: 12 }, opacity: 0 },
-          { attr: { cy: 154, rx: 46 }, opacity: 1, duration: 0.65, ease: 'none' },
+          { y: 68, scaleX: 0.3, opacity: 0, transformOrigin: '50% 50%' },
+          { y: 0, scaleX: 1, opacity: 1, duration: 0.65, ease: 'none' },
           0.22
         );
       }
 
-      // 5. Splash ripple when stream hits cup
+      // 5. Splash ripple when stream hits cup (GPU scale + opacity)
       if (rippleRef.current) {
         tl.fromTo(
           rippleRef.current,
-          { attr: { rx: 4, ry: 1.5 }, opacity: 0 },
+          { scale: 0.2, opacity: 0, transformOrigin: '50% 50%' },
           {
-            attr: { rx: 28, ry: 6 },
+            scale: 1.35,
             opacity: 0.75,
             duration: 0.3,
             yoyo: true,
@@ -168,7 +168,7 @@ export default function CoffeePourScrollSection() {
             <div className="pt-2">
               <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-umber">
                 <span>92°C Brass Filter Extraction</span>
-                <span className="text-terracotta font-semibold">Scroll Synced</span>
+                <span className="text-terracotta font-semibold">100% Pure Decoction</span>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-border">
                 <div
@@ -216,6 +216,16 @@ export default function CoffeePourScrollSection() {
                   fillOpacity="0.12"
                 />
 
+                {/* Curved Coffee Stream from Spout into Cup (rendered behind spout tip for clean origin) */}
+                <path
+                  ref={streamRef}
+                  d="M 148 64 Q 212 82 228 192"
+                  fill="none"
+                  stroke="url(#pour-stream-grad)"
+                  strokeWidth="6.5"
+                  strokeLinecap="round"
+                />
+
                 {/* Tilting Side Kettle / Brass Dabara */}
                 <g ref={kettleRef}>
                   {/* Kettle handle */}
@@ -258,48 +268,41 @@ export default function CoffeePourScrollSection() {
                   />
                 </g>
 
-                {/* Curved Coffee Stream from Spout into Cup */}
-                <path
-                  ref={streamRef}
-                  d="M 152 63 Q 214 78 228 192"
-                  fill="none"
-                  stroke="url(#pour-stream-grad)"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-
                 {/* Coffee Liquid Filling Inside Cup (Clipped) */}
                 <g clipPath="url(#cup-cavity-clip)">
                   <rect
                     ref={liquidRef}
                     x="180"
-                    y="222"
+                    y="154"
                     width="110"
-                    height="0"
+                    height="68"
                     fill="url(#coffee-liquid-grad)"
+                    className="will-change-transform"
                   />
                   {/* Golden Crema Top Layer */}
                   <ellipse
                     ref={cremaRef}
                     cx="234"
-                    cy="222"
+                    cy="154"
                     rx="46"
                     ry="7"
                     fill="#D98A54"
                     opacity="0"
+                    className="will-change-transform"
                   />
                   {/* Splash Ripple */}
                   <ellipse
                     ref={rippleRef}
                     cx="230"
                     cy="168"
-                    rx="4"
-                    ry="1.5"
+                    rx="20"
+                    ry="4.5"
                     fill="none"
                     stroke="#FAF6F0"
                     strokeOpacity="0.65"
                     strokeWidth="1.5"
                     opacity="0"
+                    className="will-change-transform"
                   />
                 </g>
 

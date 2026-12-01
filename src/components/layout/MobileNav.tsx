@@ -63,14 +63,14 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="relative z-10 flex h-full w-full flex-col justify-between bg-[#FAF6F0] px-6 py-6 shadow-xl"
+            className="relative z-10 flex h-full w-full flex-col justify-between bg-canvas text-espresso px-6 py-6 shadow-xl"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#E6DDD0] pb-4">
+              <div className="flex items-center justify-between border-b border-border pb-4">
                 <Link
                   href="/"
                   onClick={onClose}
-                  className="font-serif text-2xl font-semibold tracking-tight text-[#231812]"
+                  className="font-serif text-2xl font-semibold tracking-tight text-espresso"
                 >
                   Kaapi &amp; Kiln
                 </Link>
@@ -78,7 +78,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close navigation menu"
-                  className="rounded-md p-2 text-[#231812] transition-colors hover:bg-[#E6DDD0]/50 hover:text-[#C85A32] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C85A32]"
+                  className="rounded-md p-2 text-espresso transition-colors hover:bg-border/50 hover:text-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
                 >
                   <X className="h-6 w-6" aria-hidden="true" />
                 </button>
@@ -95,7 +95,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     <Link
                       href={link.href}
                       onClick={onClose}
-                      className="block font-serif text-2xl font-medium text-[#231812] transition-colors hover:text-[#C85A32]"
+                      className="block font-serif text-2xl font-medium text-espresso transition-colors hover:text-terracotta"
                     >
                       {link.label}
                     </Link>
@@ -104,8 +104,8 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
               </nav>
             </div>
 
-            <div className="border-t border-[#E6DDD0] pt-6">
-              <p className="font-sans text-sm text-[#6B5B50]">
+            <div className="border-t border-border pt-6">
+              <p className="font-sans text-sm text-umber">
                 Small-batch South Indian filter &amp; single-estate specialty coffee, roasted to order.
               </p>
             </div>

@@ -14,12 +14,12 @@ export default function FloatingDock() {
   const { scrollTo } = useSmoothScroll();
 
   const handleJump = (sectionId: string, fallbackRoute?: string) => {
+    if (sectionId === 'top') {
+      scrollTo(0);
+      return;
+    }
     if (pathname === '/') {
-      if (sectionId === 'top') {
-        scrollTo(0);
-      } else {
-        scrollTo(`#${sectionId}`, { offset: -72 });
-      }
+      scrollTo(`#${sectionId}`, { offset: -72 });
     } else if (fallbackRoute) {
       router.push(fallbackRoute);
     } else {

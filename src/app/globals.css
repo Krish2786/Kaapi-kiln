@@ -4,23 +4,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --canvas: #FAF6F0;
+  --canvas: #FBF7F1;
   --card: #FFFFFF;
-  --border: #E6DDD0;
-  --terracotta: #C85A32;
-  --espresso: #231812;
-  --umber: #6B5B50;
-  --sage: #5C7457;
+  --border: #DFD2C0;
+  --terracotta: #D14E24;
+  --espresso: #1A110C;
+  --umber: #5A493E;
+  --sage: #4B7246;
 }
 
 .dark {
-  --canvas: #140E0B;
-  --card: #1F1612;
-  --border: #362821;
-  --terracotta: #D96B43;
-  --espresso: #FAF6F0;
-  --umber: #C2B3A7;
-  --sage: #7A9A74;
+  --canvas: #0F0A07;
+  --card: #1C130F;
+  --border: #3D2B22;
+  --terracotta: #EA6B3F;
+  --espresso: #FDF8F2;
+  --umber: #D2C1B4;
+  --sage: #7CB373;
 }
 
 @theme inline {
@@ -44,24 +44,35 @@
 @layer base {
   body {
     @apply bg-canvas text-espresso font-sans antialiased;
+    position: relative;
+    background-image:
+      radial-gradient(
+        ellipse 90% 55% at 50% 0%,
+        rgba(209, 78, 36, 0.06),
+        transparent 70%
+      ),
+      radial-gradient(rgba(26, 17, 12, 0.04) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px;
     transition:
-      background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-duration: 0.35s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  .dark body {
+    background-image:
+      radial-gradient(
+        ellipse 90% 55% at 50% 0%,
+        rgba(234, 107, 63, 0.09),
+        transparent 70%
+      ),
+      radial-gradient(rgba(253, 248, 242, 0.035) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px;
   }
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.55s;
+  animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

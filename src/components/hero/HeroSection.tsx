@@ -10,7 +10,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Flame, Mountain, Sparkles } from 'lucide-react';
+import { ArrowRight, Flame, Mountain } from 'lucide-react';
 import BatchStatusPill from './BatchStatusPill';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -415,13 +415,7 @@ export default function HeroSection() {
               and dispatched within 24 hours.
             </p>
 
-            {/* Mobile-only interactive touch hint */}
-            <p className="hero-fade-in mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-terracotta/90 sm:hidden">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              <span>Touch &amp; drag beans for warm roast glow</span>
-            </p>
-
-            <div className="hero-fade-in mt-6 sm:mt-8 flex flex-wrap items-center gap-4">
+            <div className="hero-fade-in mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
               <motion.a
                 ref={magnetRef}
                 href="#shop"

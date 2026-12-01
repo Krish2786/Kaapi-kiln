@@ -449,10 +449,10 @@ export default function StoryBooklet() {
         {SPREADS.map((spread) => (
           <article
             key={spread.id}
-            className="booklet-spread flex w-full shrink-0 items-center px-3 py-2 lg:min-h-[76vh] lg:px-8 lg:py-6"
+            className="booklet-spread flex w-full shrink-0 items-stretch px-3 py-2 lg:min-h-[76vh] lg:items-center lg:px-8 lg:py-4"
             style={{ width: `${100 / SPREADS.length}%` }}
           >
-            <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-2xl lg:rounded-3xl border border-border bg-card shadow-xl lg:grid-cols-12">
+            <div className="relative mx-auto flex h-[540px] sm:h-[580px] lg:h-[500px] w-full max-w-6xl flex-col justify-between overflow-hidden rounded-2xl lg:rounded-3xl border border-border bg-card shadow-xl lg:grid lg:grid-cols-12">
               {/* Booklet Center Spine Shadow on Desktop */}
               <div
                 aria-hidden="true"
@@ -460,7 +460,7 @@ export default function StoryBooklet() {
               />
 
               {/* Left Page: Editorial Copy */}
-              <div className="flex flex-col justify-between p-4 sm:p-6 lg:p-10 lg:col-span-6 lg:border-r lg:border-border/70">
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-6 lg:p-10 lg:col-span-6 lg:border-r lg:border-border/70">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] lg:text-xs uppercase tracking-[0.2em] text-terracotta">
@@ -475,7 +475,7 @@ export default function StoryBooklet() {
                     {spread.title}
                   </h2>
 
-                  <p className="mt-2 lg:mt-4 text-xs sm:text-sm lg:text-base leading-relaxed text-umber">
+                  <p className="mt-2 lg:mt-4 text-xs sm:text-sm lg:text-base leading-relaxed text-umber line-clamp-4 lg:line-clamp-none">
                     {spread.copy}
                   </p>
                 </div>
@@ -506,14 +506,14 @@ export default function StoryBooklet() {
                 </div>
               </div>
 
-              {/* Right Page: Side-by-side on mobile so entire spread fits viewport; stacked on desktop */}
-              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-4 bg-canvas/55 p-3 sm:p-5 lg:p-8 lg:col-span-6 items-center">
+              {/* Right Page: Stacked Animated SVG Figure + Full-Width Photo Below */}
+              <div className="flex flex-col justify-between gap-2.5 lg:gap-4 bg-canvas/55 p-3 sm:p-5 lg:p-8 lg:col-span-6">
                 <div className="rounded-xl lg:rounded-2xl border border-border bg-card/90 p-2 lg:p-4">
                   <BookletFigure index={spread.id} />
                 </div>
 
                 {spread.imageSrc && (
-                  <div className="relative h-28 sm:h-36 lg:h-48 overflow-hidden rounded-xl lg:rounded-2xl border border-border">
+                  <div className="relative h-36 sm:h-44 lg:h-52 w-full overflow-hidden rounded-xl lg:rounded-2xl border border-border">
                     <img
                       src={spread.imageSrc}
                       alt={spread.imageAlt ?? spread.title}

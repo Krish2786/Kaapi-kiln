@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Clock, Flame, Truck } from 'lucide-react';
 import HeroSection from '@/components/hero/HeroSection';
 import MarqueeTicker from '@/components/hero/MarqueeTicker';
+import CoffeePourScrollSection from '@/components/story/CoffeePourScrollSection';
 import FilterBar from '@/components/products/FilterBar';
 import ProductGrid from '@/components/products/ProductGrid';
 import RoastToCupJourney from '@/components/story/RoastToCupJourney';
@@ -47,6 +48,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-canvas text-espresso">
       <HeroSection />
       <MarqueeTicker />
+      <CoffeePourScrollSection />
 
       <section
         id="shop"

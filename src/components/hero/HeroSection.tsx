@@ -1,10 +1,16 @@
 'use client';
 
-import { useRef, type MouseEvent } from 'react';
+import {
+  useRef,
+  useState,
+  type MouseEvent,
+  type TouchEvent,
+} from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, Flame, Mountain } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, Flame, Mountain, Sparkles } from 'lucide-react';
 import BatchStatusPill from './BatchStatusPill';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -30,6 +36,12 @@ const AROMA_MOTES = [
   { left: '91%', bottom: '16%', size: 4, delay: 1.1, duration: 7.9 },
 ];
 
+interface TapRipple {
+  id: number;
+  x: number;
+  y: number;
+}
+
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
   const magnetRef = useRef<HTMLAnchorElement | null>(null);
@@ -38,6 +50,9 @@ export default function HeroSection() {
   const badgesLayerRef = useRef<HTMLDivElement | null>(null);
   const glareRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
+
+  const [activeBadgeNote, setActiveBadgeNote] = useState<'elevation' | 'drum' | null>(null);
+  const [tapRipples, setTapRipples] = useState<TapRipple[]>([]);
 
   const magnetX = useRef<gsap.QuickToFunc | null>(null);
   const magnetY = useRef<gsap.QuickToFunc | null>(null);
@@ -53,7 +68,6 @@ export default function HeroSection() {
       ).matches;
 
       if (!reducedMotion) {
-        // 1. Terracotta eyebrow accent line draw-in
         gsap.fromTo(
           '.hero-accent-line',
           { scaleX: 0 },
@@ -65,7 +79,6 @@ export default function HeroSection() {
           }
         );
 
-        // 2. Staggered SplitText / BlurText word reveal (always resolves to opacity: 1)
         gsap.fromTo(
           '.hero-word',
           {
@@ -86,7 +99,6 @@ export default function HeroSection() {
           }
         );
 
-        // 3. Staggered editorial copy, CTA, and badges (always resolves to opacity: 1)
         gsap.fromTo(
           '.hero-fade-in',
           { y: 20, opacity: 0 },
@@ -101,7 +113,6 @@ export default function HeroSection() {
           }
         );
 
-        // 4. Slow-breathing ambient Ken Burns drift on the coffee beans
         if (bgAmbientRef.current) {
           gsap.fromTo(
             bgAmbientRef.current,
@@ -117,16 +128,15 @@ export default function HeroSection() {
           );
         }
 
-        // 5. Floating estate badges subtle levitation
         gsap.to('.hero-float-badge-1', {
-          y: -6,
+          y: -5,
           duration: 3.2,
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
         });
         gsap.to('.hero-float-badge-2', {
-          y: 6,
+          y: 5,
           duration: 3.8,
           repeat: -1,
           yoyo: true,
@@ -134,7 +144,6 @@ export default function HeroSection() {
           delay: 0.6,
         });
 
-        // 6. Rising warm roast-aroma / golden ember motes
         gsap.utils.toArray<HTMLElement>('.hero-mote').forEach((mote, i) => {
           const cfg = AROMA_MOTES[i % AROMA_MOTES.length];
           gsap.fromTo(
@@ -158,7 +167,6 @@ export default function HeroSection() {
           );
         });
 
-        // 7. Scroll-down cue pulse
         gsap.fromTo(
           '.hero-scroll-line',
           { scaleY: 0.25, opacity: 0.35 },
@@ -172,7 +180,6 @@ export default function HeroSection() {
           }
         );
 
-        // 8. ScrollTrigger parallax on background beans (hero content stays 100% visible)
         if (bgImgRef.current && heroRef.current) {
           gsap.fromTo(
             bgImgRef.current,
@@ -227,12 +234,12 @@ export default function HeroSection() {
     { scope: heroRef }
   );
 
-  const handleHeroPointerMove = (event: MouseEvent<HTMLElement>) => {
+  const updatePointerEffect = (clientX: number, clientY: number) => {
     const hero = heroRef.current;
     if (!hero) return;
     const rect = hero.getBoundingClientRect();
-    const relX = (event.clientX - rect.left) / rect.width - 0.5;
-    const relY = (event.clientY - rect.top) / rect.height - 0.5;
+    const relX = (clientX - rect.left) / rect.width - 0.5;
+    const relY = (clientY - rect.top) / rect.height - 0.5;
 
     bgMoveX.current?.(-relX * 22);
     bgMoveY.current?.(-relY * 16);
@@ -241,11 +248,11 @@ export default function HeroSection() {
 
     if (glareRef.current) {
       glareRef.current.style.opacity = '1';
-      glareRef.current.style.background = `radial-gradient(circle 360px at ${(relX + 0.5) * 100}% ${(relY + 0.5) * 100}%, rgba(245, 185, 100, 0.25), rgba(200, 90, 50, 0.08) 45%, transparent 72%)`;
+      glareRef.current.style.background = `radial-gradient(circle 340px at ${(relX + 0.5) * 100}% ${(relY + 0.5) * 100}%, rgba(245, 185, 100, 0.28), rgba(200, 90, 50, 0.08) 45%, transparent 72%)`;
     }
   };
 
-  const handleHeroPointerLeave = () => {
+  const resetPointerEffect = () => {
     bgMoveX.current?.(0);
     bgMoveY.current?.(0);
     badgeMoveX.current?.(0);
@@ -253,6 +260,36 @@ export default function HeroSection() {
     if (glareRef.current) {
       glareRef.current.style.opacity = '0';
     }
+  };
+
+  const spawnTapRipple = (clientX: number, clientY: number) => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const rect = hero.getBoundingClientRect();
+    const id = Date.now() + Math.random();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    setTapRipples((prev) => [...prev.slice(-3), { id, x, y }]);
+    window.setTimeout(() => {
+      setTapRipples((prev) => prev.filter((r) => r.id !== id));
+    }, 850);
+  };
+
+  const handleHeroPointerMove = (event: MouseEvent<HTMLElement>) => {
+    updatePointerEffect(event.clientX, event.clientY);
+  };
+
+  const handleHeroTouchStart = (event: TouchEvent<HTMLElement>) => {
+    const touch = event.touches[0];
+    if (!touch) return;
+    updatePointerEffect(touch.clientX, touch.clientY);
+    spawnTapRipple(touch.clientX, touch.clientY);
+  };
+
+  const handleHeroTouchMove = (event: TouchEvent<HTMLElement>) => {
+    const touch = event.touches[0];
+    if (!touch) return;
+    updatePointerEffect(touch.clientX, touch.clientY);
   };
 
   const handleMagnetMove = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -275,7 +312,10 @@ export default function HeroSection() {
       ref={heroRef}
       id="hero"
       onMouseMove={handleHeroPointerMove}
-      onMouseLeave={handleHeroPointerLeave}
+      onMouseLeave={resetPointerEffect}
+      onTouchStart={handleHeroTouchStart}
+      onTouchMove={handleHeroTouchMove}
+      onTouchEnd={resetPointerEffect}
       className="relative overflow-hidden border-b border-border bg-canvas min-h-[82vh] flex items-center"
     >
       {/* Full-bleed roasted coffee beans backdrop interlaced behind & around typography */}
@@ -311,18 +351,33 @@ export default function HeroSection() {
           />
         ))}
 
-        {/* Pointer-tracking golden-amber specular glare across the beans */}
+        {/* Pointer / Touch-tracking golden-amber specular glare */}
         <div
           ref={glareRef}
           className="absolute inset-0 transition-opacity duration-300"
           style={{ opacity: 0 }}
         />
+
+        {/* Mobile Touch Tap Ripples */}
+        <AnimatePresence>
+          {tapRipples.map((ripple) => (
+            <motion.span
+              key={ripple.id}
+              initial={{ scale: 0.2, opacity: 0.7 }}
+              animate={{ scale: 2.6, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="absolute h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-amber-400/70 bg-terracotta/20 blur-[1px]"
+              style={{ left: ripple.x, top: ripple.y }}
+            />
+          ))}
+        </AnimatePresence>
       </div>
 
       {/* Interlaced Editorial Content */}
       <div
         ref={contentRef}
-        className="relative z-10 max-w-7xl w-full mx-auto px-4 lg:px-8 pt-14 pb-24 lg:pt-20 lg:pb-28 will-change-transform"
+        className="relative z-10 max-w-7xl w-full mx-auto px-4 lg:px-8 pt-12 pb-28 lg:pt-20 lg:pb-28 will-change-transform"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8" style={{ perspective: '800px' }}>
@@ -354,19 +409,26 @@ export default function HeroSection() {
               })}
             </h1>
 
-            <p className="hero-fade-in text-base sm:text-lg font-sans text-umber mt-6 max-w-xl leading-relaxed">
+            <p className="hero-fade-in text-base sm:text-lg font-sans text-umber mt-5 max-w-xl leading-relaxed">
               High-altitude Arabica &amp; Robusta from Western Ghats estates.
               Small-batch roasted in terracotta-lined drums, ground to order,
               and dispatched within 24 hours.
             </p>
 
-            <div className="hero-fade-in mt-8 flex flex-wrap items-center gap-4">
-              <a
+            {/* Mobile-only interactive touch hint */}
+            <p className="hero-fade-in mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-terracotta/90 sm:hidden">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              <span>Touch &amp; drag beans for warm roast glow</span>
+            </p>
+
+            <div className="hero-fade-in mt-6 sm:mt-8 flex flex-wrap items-center gap-4">
+              <motion.a
                 ref={magnetRef}
                 href="#shop"
                 onMouseMove={handleMagnetMove}
                 onMouseLeave={handleMagnetLeave}
-                className="group relative overflow-hidden bg-terracotta text-white px-8 py-4 rounded-xl text-base sm:text-lg font-semibold hover:bg-[#b34e28] transition-colors inline-flex items-center justify-center gap-2.5 shadow-lg will-change-transform"
+                whileTap={{ scale: 0.96 }}
+                className="group relative overflow-hidden bg-terracotta text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl text-base sm:text-lg font-semibold hover:bg-[#b34e28] transition-colors inline-flex items-center justify-center gap-2.5 shadow-lg will-change-transform"
               >
                 <span
                   aria-hidden="true"
@@ -377,7 +439,7 @@ export default function HeroSection() {
                   className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
-              </a>
+              </motion.a>
             </div>
 
             <div className="hero-fade-in">
@@ -385,20 +447,52 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Floating estate metadata badges interlaced over the open bean field */}
+          {/* Interactive Floating estate metadata badges */}
           <div
             ref={badgesLayerRef}
-            className="hero-fade-in lg:col-span-4 flex flex-wrap lg:flex-col items-start lg:items-end gap-3 will-change-transform"
+            className="hero-fade-in lg:col-span-4 flex flex-col items-start lg:items-end gap-2.5 will-change-transform"
           >
-            <div className="hero-float-badge-1 inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-4 py-2 font-mono text-xs font-medium text-espresso shadow-md backdrop-blur-md">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={() =>
+                setActiveBadgeNote((prev) =>
+                  prev === 'elevation' ? null : 'elevation'
+                )
+              }
+              className="hero-float-badge-1 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card/85 px-4 py-2 font-mono text-xs font-medium text-espresso shadow-md backdrop-blur-md transition-colors hover:border-terracotta"
+            >
               <Mountain className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
               <span>1,450m Elevation • Western Ghats</span>
-            </div>
+            </motion.button>
 
-            <div className="hero-float-badge-2 inline-flex items-center gap-2 rounded-full border border-border bg-[#231812]/90 px-4 py-2 font-mono text-xs font-medium text-[#FAF6F0] shadow-md backdrop-blur-md">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.95 }}
+              onClick={() =>
+                setActiveBadgeNote((prev) => (prev === 'drum' ? null : 'drum'))
+              }
+              className="hero-float-badge-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-[#231812]/90 px-4 py-2 font-mono text-xs font-medium text-[#FAF6F0] shadow-md backdrop-blur-md transition-colors hover:border-terracotta"
+            >
               <Flame className="h-3.5 w-3.5 text-[#D96B43]" aria-hidden="true" />
               <span>Small-Batch Drum Roasted</span>
-            </div>
+            </motion.button>
+
+            <AnimatePresence>
+              {activeBadgeNote && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 4, scale: 0.96 }}
+                  transition={{ duration: 0.22 }}
+                  className="max-w-xs rounded-xl border border-border bg-card/95 px-3.5 py-2 text-xs leading-relaxed text-umber shadow-lg backdrop-blur-md lg:text-right"
+                >
+                  {activeBadgeNote === 'elevation'
+                    ? 'Shade-grown Arabica & Peaberry lots harvested at 1,100–1,650m across Chikmagalur, Shevaroy & Nilgiris.'
+                    : 'Clay-lined terracotta drums roast 12kg micro-lots at 205°C for syrupy jaggery sweetness.'}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

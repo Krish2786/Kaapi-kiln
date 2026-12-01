@@ -347,8 +347,11 @@ export default function RoastToCupJourney() {
         </div>
       </div>
 
-      {/* Animated Stage Content */}
+      {/* Animated Stage Content (swipeable on mobile) */}
       <div className="mt-6">
+        <p className="mb-2 text-center font-mono text-[11px] text-umber sm:hidden">
+          Swipe left or right to step through
+        </p>
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
@@ -356,7 +359,21 @@ export default function RoastToCupJourney() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.18}
+            onDragEnd={(_, info) => {
+              if (info.offset.x < -45) {
+                setIsAutoPlay(false);
+                setActiveStep((prev) => (prev + 1) % JOURNEY_STEPS.length);
+              } else if (info.offset.x > 45) {
+                setIsAutoPlay(false);
+                setActiveStep(
+                  (prev) => (prev - 1 + JOURNEY_STEPS.length) % JOURNEY_STEPS.length
+                );
+              }
+            }}
+            className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 touch-pan-y cursor-grab active:cursor-grabbing"
           >
             <div className="lg:col-span-5">
               <StepVisual stepIndex={current.id} />

@@ -67,7 +67,8 @@ export default function FilterBar({ activeFilter, onFilterChange }: FilterBarPro
       <div
         role="group"
         aria-label="Filter roasts by flavor profile"
-        className="flex flex-wrap gap-2 justify-center py-6 px-4"
+        data-lenis-prevent
+        className="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible gap-2 justify-start sm:justify-center py-4 sm:py-6 px-4 cart-scrollbar"
       >
         {FILTER_OPTIONS.map((filter) => {
           const isActive = activeFilter === filter;
@@ -77,9 +78,10 @@ export default function FilterBar({ activeFilter, onFilterChange }: FilterBarPro
               key={filter}
               type="button"
               layout
+              whileTap={{ scale: 0.94 }}
               aria-pressed={isActive}
               onClick={() => onFilterChange(filter)}
-              className={`filter-reveal relative px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${
+              className={`filter-reveal relative shrink-0 px-5 py-2.5 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${
                 isActive
                   ? 'text-white border border-transparent'
                   : 'bg-card border border-border text-umber hover:border-terracotta hover:text-terracotta'

@@ -127,6 +127,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
   return (
     <motion.article
       whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.985 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
       className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-xl hover:border-terracotta/40 transition-shadow duration-300 group flex flex-col h-full"
     >
@@ -165,11 +166,11 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
           </span>
         </div>
 
-        <div className="absolute inset-0 z-20 bg-[#231812]/30 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+        <div className="absolute inset-0 z-20 flex items-end justify-end p-3 sm:items-center sm:justify-center sm:bg-[#231812]/30 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 pointer-events-none sm:pointer-events-auto">
           <button
             type="button"
             onClick={() => onQuickView?.(product)}
-            className="bg-white text-[#231812] px-4 py-2 rounded-full text-xs font-semibold shadow-md hover:bg-[#C85A32] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+            className="pointer-events-auto bg-white/95 text-[#231812] px-3.5 py-2 rounded-full text-xs font-semibold shadow-md hover:bg-[#C85A32] hover:text-white active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
           >
             <Eye size={14} aria-hidden="true" />
             <span>Quick View</span>

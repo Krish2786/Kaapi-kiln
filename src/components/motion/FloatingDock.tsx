@@ -36,27 +36,30 @@ export default function FloatingDock() {
       className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2"
     >
       <div className="flex items-center gap-1 rounded-full border border-border bg-canvas/85 px-2 py-1.5 shadow-[0_8px_30px_rgba(35,24,18,0.16)] backdrop-blur-md">
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={() => handleJump('top', '/')}
           className="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-sans text-xs font-medium text-umber transition-colors hover:bg-border/50 hover:text-espresso"
           aria-label="Scroll to top"
         >
           <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Top</span>
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={() => handleJump('shop', '/shop')}
           className="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-sans text-xs font-medium text-umber transition-colors hover:bg-border/50 hover:text-espresso"
         >
           <Coffee className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
           <span>Roasts</span>
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={() => toggleCart()}
           aria-label={`Open coffee bag${cartCount > 0 ? `, ${cartCount} items` : ''}`}
           className="mx-1 flex cursor-pointer items-center gap-1.5 rounded-full bg-espresso px-4 py-1.5 font-sans text-xs font-semibold text-canvas shadow-xs transition-all hover:bg-terracotta hover:text-white"
@@ -68,16 +71,17 @@ export default function FloatingDock() {
               {cartCount}
             </span>
           )}
-        </button>
+        </motion.button>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.92 }}
           onClick={() => handleJump('standard', '/our-story')}
           className="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-sans text-xs font-medium text-umber transition-colors hover:bg-border/50 hover:text-espresso"
         >
           <Flame className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
           <span>Craft</span>
-        </button>
+        </motion.button>
 
         <div className="pl-1">
           <ThemeToggle compact />

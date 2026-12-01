@@ -30,8 +30,8 @@ const SPREADS: Spread[] = [
     title: 'Where Western Ghats estates meet terracotta-lined drums.',
     metric: 'Est. Bengaluru · Small-Batch Roastery',
     copy: 'Kaapi & Kiln began with a simple frustration: traditional South Indian filter coffee was buried under mass-produced chicory blends, while third-wave roasters rarely respected the brass-filter ritual. Scroll or swipe sideways to turn the pages.',
-    imageSrc: '/images/hero-barista-pouring.png',
-    imageAlt: 'Barista pouring freshly brewed South Indian filter coffee',
+    imageSrc: '/images/story/redwood-cathedral.png',
+    imageAlt: 'Sunlit forest canopy representing Western Ghats shade-grown heritage',
   },
   {
     id: 1,
@@ -40,8 +40,8 @@ const SPREADS: Spread[] = [
     title: 'Shade-Grown Western Ghats Estates',
     metric: 'Chikmagalur · Shevaroy · Nilgiris',
     copy: 'We source 100% specialty-grade Arabica and washed Robusta directly from misty, biodiversity-rich estates shaded by silver oak, pepper vines, and cardamom.',
-    imageSrc: '/images/estate-farmland-aerial.png',
-    imageAlt: 'Aerial view of Western Ghats coffee estate',
+    imageSrc: '/images/story/lush-mountains.png',
+    imageAlt: 'Lush mountain slopes of high-altitude coffee estates',
   },
   {
     id: 2,
@@ -50,8 +50,8 @@ const SPREADS: Spread[] = [
     title: 'Terracotta-Lined Drum Roasting',
     metric: '12 kg Micro-Lots · Slow Caramelization',
     copy: 'Our clay-lined roasting drums radiate gentle, even infrared heat—caramelizing natural bean sugars into dark chocolate and jaggery notes without scorching delicate aromatics.',
-    imageSrc: '/images/coffee-beans-closeup.png',
-    imageAlt: 'Close-up of freshly roasted coffee beans',
+    imageSrc: '/images/story/dynamic-beans.png',
+    imageAlt: 'Dynamic close-up of freshly roasted coffee beans',
   },
   {
     id: 3,
@@ -60,7 +60,7 @@ const SPREADS: Spread[] = [
     title: 'Ground to Order & 24-Hour Dispatch',
     metric: 'Calibrated Steel Burrs · One-Way Valve',
     copy: 'Every lot rests briefly for peak degassing, is ground within 2 hours of courier handoff to match your exact brewer, and sealed in nitrogen-flushed pouches.',
-    imageSrc: '/images/hand-picking-beans.png',
+    imageSrc: '/images/story/hand-picking-beans.png',
     imageAlt: 'Hand-sorting specialty coffee beans',
   },
   {
@@ -70,8 +70,8 @@ const SPREADS: Spread[] = [
     title: 'The Brass Davara-Tumbler Pour',
     metric: '92°C Bloom · Pure Syrupy Decoction',
     copy: 'Hot water unlocks syrupy cocoa, roasted hazelnut, and bright citrus notes—ready for traditional frothy brass-filter kaapi or a clean morning pour-over.',
-    imageSrc: '/images/aerial-coffee-cup.png',
-    imageAlt: 'Aerial view of freshly brewed coffee cup amidst beans',
+    imageSrc: '/images/story/barista-pouring.png',
+    imageAlt: 'Barista pouring freshly brewed South Indian filter coffee',
   },
 ];
 
@@ -81,7 +81,7 @@ function BookletFigure({ index }: { index: number }) {
     return (
       <svg
         viewBox="0 0 220 180"
-        className="h-40 w-full text-espresso"
+        className="h-24 w-full text-espresso lg:h-40"
         role="img"
         aria-label="Animated topographic contour map and compass figure"
       >
@@ -133,7 +133,7 @@ function BookletFigure({ index }: { index: number }) {
     return (
       <svg
         viewBox="0 0 220 180"
-        className="h-40 w-full text-espresso"
+        className="h-24 w-full text-espresso lg:h-40"
         role="img"
         aria-label="Animated coffee cherry branch figure"
       >
@@ -193,7 +193,7 @@ function BookletFigure({ index }: { index: number }) {
     return (
       <svg
         viewBox="0 0 220 180"
-        className="h-40 w-full text-espresso"
+        className="h-24 w-full text-espresso lg:h-40"
         role="img"
         aria-label="Animated terracotta roasting drum figure"
       >
@@ -254,7 +254,7 @@ function BookletFigure({ index }: { index: number }) {
     return (
       <svg
         viewBox="0 0 220 180"
-        className="h-40 w-full text-espresso"
+        className="h-24 w-full text-espresso lg:h-40"
         role="img"
         aria-label="Animated burr grinder and valve pouch figure"
       >
@@ -316,7 +316,7 @@ function BookletFigure({ index }: { index: number }) {
   return (
     <svg
       viewBox="0 0 220 180"
-      className="h-40 w-full text-espresso"
+      className="h-24 w-full text-espresso lg:h-40"
       role="img"
       aria-label="Animated South Indian brass davara-tumbler figure"
     >
@@ -409,7 +409,7 @@ export default function StoryBooklet() {
   return (
     <div ref={wrapperRef} className="relative overflow-hidden bg-canvas text-espresso">
       {/* Booklet Top Header Bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pt-6 pb-2 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pt-3 pb-1.5 lg:px-8 lg:pt-6 lg:pb-2">
         <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-terracotta">
           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
           <span>The Roastery Booklet</span>
@@ -449,10 +449,10 @@ export default function StoryBooklet() {
         {SPREADS.map((spread) => (
           <article
             key={spread.id}
-            className="booklet-spread flex min-h-[76vh] w-full shrink-0 items-center px-4 py-6 lg:px-8"
+            className="booklet-spread flex w-full shrink-0 items-center px-3 py-2 lg:min-h-[76vh] lg:px-8 lg:py-6"
             style={{ width: `${100 / SPREADS.length}%` }}
           >
-            <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-border bg-card shadow-xl lg:grid-cols-12">
+            <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 overflow-hidden rounded-2xl lg:rounded-3xl border border-border bg-card shadow-xl lg:grid-cols-12">
               {/* Booklet Center Spine Shadow on Desktop */}
               <div
                 aria-hidden="true"
@@ -460,35 +460,35 @@ export default function StoryBooklet() {
               />
 
               {/* Left Page: Editorial Copy */}
-              <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-6 lg:border-r lg:border-border/70">
+              <div className="flex flex-col justify-between p-4 sm:p-6 lg:p-10 lg:col-span-6 lg:border-r lg:border-border/70">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">
+                    <span className="font-mono text-[11px] lg:text-xs uppercase tracking-[0.2em] text-terracotta">
                       {spread.chapter}
                     </span>
-                    <span className="font-mono text-xs text-umber">
+                    <span className="font-mono text-[11px] lg:text-xs text-umber">
                       Page {spread.page}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 font-serif text-3xl font-bold leading-tight text-espresso sm:text-4xl lg:text-5xl">
+                  <h2 className="mt-2 lg:mt-4 font-serif text-xl sm:text-3xl lg:text-5xl font-bold leading-snug lg:leading-tight text-espresso">
                     {spread.title}
                   </h2>
 
-                  <p className="mt-4 text-sm leading-relaxed text-umber sm:text-base">
+                  <p className="mt-2 lg:mt-4 text-xs sm:text-sm lg:text-base leading-relaxed text-umber">
                     {spread.copy}
                   </p>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-                  <span className="font-mono text-xs text-umber">
+                <div className="mt-3 lg:mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5 lg:pt-5">
+                  <span className="font-mono text-[11px] lg:text-xs text-umber">
                     {spread.metric}
                   </span>
 
                   {spread.id === SPREADS.length - 1 ? (
                     <Link
                       href="/#shop"
-                      className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#b34e28]"
+                      className="inline-flex items-center gap-2 rounded-xl bg-terracotta px-4 py-2 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold text-white transition-colors hover:bg-[#b34e28]"
                     >
                       <span>Explore Our Roasts</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -497,7 +497,7 @@ export default function StoryBooklet() {
                     <button
                       type="button"
                       onClick={() => jumpToPage(spread.id + 1)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-semibold text-terracotta hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] lg:text-xs font-semibold text-terracotta hover:underline"
                     >
                       <span>Turn to Page 0{spread.id + 2}</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -506,14 +506,14 @@ export default function StoryBooklet() {
                 </div>
               </div>
 
-              {/* Right Page: Animated SVG Figure + Estate Photography */}
-              <div className="flex flex-col justify-between gap-4 bg-canvas/55 p-6 sm:p-8 lg:col-span-6">
-                <div className="rounded-2xl border border-border bg-card/90 p-4">
+              {/* Right Page: Side-by-side on mobile so entire spread fits viewport; stacked on desktop */}
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 lg:gap-4 bg-canvas/55 p-3 sm:p-5 lg:p-8 lg:col-span-6 items-center">
+                <div className="rounded-xl lg:rounded-2xl border border-border bg-card/90 p-2 lg:p-4">
                   <BookletFigure index={spread.id} />
                 </div>
 
                 {spread.imageSrc && (
-                  <div className="relative h-40 overflow-hidden rounded-2xl border border-border sm:h-48">
+                  <div className="relative h-28 sm:h-36 lg:h-48 overflow-hidden rounded-xl lg:rounded-2xl border border-border">
                     <img
                       src={spread.imageSrc}
                       alt={spread.imageAlt ?? spread.title}

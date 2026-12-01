@@ -1,26 +1,109 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #FAF6F0;
+  --card: #FFFFFF;
+  --border: #E6DDD0;
+  --terracotta: #C85A32;
+  --espresso: #231812;
+  --umber: #6B5B50;
+  --sage: #5C7457;
+}
+
+.dark {
+  --canvas: #140E0B;
+  --card: #1F1612;
+  --border: #362821;
+  --terracotta: #D96B43;
+  --espresso: #FAF6F0;
+  --umber: #C2B3A7;
+  --sage: #7A9A74;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-terracotta: var(--terracotta);
+  --color-espresso: var(--espresso);
+  --color-umber: var(--umber);
+  --color-sage: var(--sage);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-section: 5rem;
+  --spacing-container: 80rem;
+  --spacing-gutter: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-canvas text-espresso font-sans antialiased;
+    transition:
+      background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .cart-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--terracotta) var(--canvas);
+  }
+
+  .cart-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .cart-scrollbar::-webkit-scrollbar-track {
+    background: var(--canvas);
+  }
+
+  .cart-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--terracotta);
+    border-radius: 9999px;
+  }
+
+  .cart-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #A84826;
+  }
 }
